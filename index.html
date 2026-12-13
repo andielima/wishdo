@@ -333,9 +333,12 @@ ul{list-style:none;margin:0;padding:0}
 .row{display:flex;gap:8px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
 .ghost{min-height:46px;padding:0 18px;border-radius:16px;border:0;background:var(--soft);font-weight:400}
 .danger{background:#e0245e}
-#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:18px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:12px;font-weight:400;z-index:20;max-width:calc(100% - 32px)}
+#toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,10px);opacity:0;transition:opacity .2s,transform .2s;background:color-mix(in srgb,var(--ink) 72%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--bg);border-radius:99px;padding:6px 6px 6px 18px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:400;z-index:20;max-width:calc(100% - 32px);white-space:nowrap;box-shadow:0 6px 20px rgb(0 0 0/.12)}
+#toast.on{opacity:1;transform:translateX(-50%)}
 #toast[hidden]{display:none}
-#toast button{min-height:40px;border:0;border-radius:12px;padding:0 14px;background:var(--c);color:#fff;font-weight:400}
+#toast button{min-height:36px;border:0;border-radius:99px;padding:0 14px;background:color-mix(in srgb,var(--bg) 20%,transparent);color:var(--bg);font-size:14px;font-weight:500}
+#toast button:hover{background:color-mix(in srgb,var(--bg) 32%,transparent)}
+:root[data-skin=graf] :is(#toast,#toast button){border-radius:8px}
 </style>
 <div class="dw" id="dw" inert>
   <div class="dwp" role="dialog" aria-label="Menu">
@@ -366,13 +369,11 @@ const CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 17.2 4.3 
 const EMO=['🎬','📺','🍿','📚','🎵','🎧','🎮','🎨','📷','✈️','🧳','🏖️','🗺️','🛍️','👟','👗','💄','🧴','💻','📱','🛒','🍰','🍓','🥗','☕','🍷','🏡','🧹','🚗','🐶','🐱','🌱','🌸','🏋️','🧘','💼','🎓','📝','💡','💰','🎁','🎂','💍','💌','⭐','🌙','🌈','🦋'];
 const COL=['#ff4f87','#9b6bff','#ff7a3d','#2f8fe0','#e0245e','#14a38b'];
 const KINDS=[
- {t:'wish',name:'filmes pra ver',em:'🎬',c:'#ff4f87',ph:'ex: As Vantagens de Ser Invisível'},
- {t:'wish',name:'livros pra ler',em:'📚',c:'#9b6bff',ph:'ex: A Culpa é das Estrelas'},
+ {t:'wish',name:'filmes',em:'🎬',c:'#ff4f87',ph:'ex: As Vantagens de Ser Invisível'},
+ {t:'wish',name:'livros',em:'📚',c:'#9b6bff',ph:'ex: A Culpa é das Estrelas'},
  {t:'wish',name:'lugares pra conhecer',em:'✈️',c:'#2f8fe0',ph:'ex: ver a aurora boreal'},
- {t:'wish',name:'coisas que eu quero ter',em:'🛍️',c:'#ff7a3d',ph:'ex: aquele tênis branco, um shampoo específico'},
  {t:'wish',name:'antes dos 30',em:'⭐',c:'#e0245e',ph:'ex: aprender a andar de skate'},
  {t:'todo',name:'mercado',em:'🍰',c:'#14a38b',ph:'ex: leite (2 caixas)'},
- {t:'todo',name:'roupas que preciso',em:'💄',c:'#9b6bff',ph:'ex: meia, calça jeans'},
  {t:'todo',name:'tarefas de casa',em:'🏡',c:'#2f8fe0',ph:'ex: passar o aspirador'},
  {t:'todo',name:'pendências',em:'💌',c:'#ff4f87',ph:'ex: lavar o carro'}
 ];
@@ -487,8 +488,9 @@ document.querySelectorAll('.dl').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;S.s
 
 /* ---------- toast / undo ---------- */
 let undoFn=null,tt;
-function toast(msg,fn){$('#tmsg').textContent=msg;undoFn=fn;$('#undo').hidden=!fn;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('#toast').hidden=true;undoFn=null},6000)}
-$('#undo').onclick=()=>{if(undoFn)undoFn();undoFn=null;$('#toast').hidden=true};
+function hideToast(){const t=$('#toast');t.classList.remove('on');undoFn=null;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,220)}
+function toast(msg,fn){const t=$('#tmsg');t.textContent=msg;undoFn=fn;$('#undo').hidden=!fn;$('#toast').hidden=false;requestAnimationFrame(()=>$('#toast').classList.add('on'));clearTimeout(tt);tt=setTimeout(hideToast,3500)}
+$('#undo').onclick=()=>{if(undoFn)undoFn();hideToast()};
 
 /* ---------- modal ---------- */
 let lastFocus=null;
@@ -506,7 +508,7 @@ function listModal(l){
  <label>ícone <span style="font-weight:400">(opcional)</span></label><div class="opts" id="eo">${EMO.map(x=>`<button type="button" data-v="${x}" aria-label="ícone ${x}">${x}</button>`).join('')}</div>
  <label>cor</label><div class="opts" id="co">${COL.map(x=>`<button type="button" class="sw" data-v="${x}" style="background:${x}" aria-label="cor"></button>`).join('')}</div>
  <div class="row"><button type="button" class="ghost" id="cx">cancelar</button><button class="add" type="submit" id="okb">${ed?'salvar':'criar lista'}</button></div></form>`,m=>{
-  const mark=()=>{m.querySelectorAll('#eo button').forEach(b=>b.classList.toggle('on',b.dataset.v===em));m.querySelectorAll('#co button').forEach(b=>b.classList.toggle('on',b.dataset.v===c));m.querySelector('#okb').style.background=c;m.querySelectorAll('#so button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tb))};mark();
+  const mark=()=>{m.querySelectorAll('#eo button').forEach(b=>b.classList.toggle('on',b.dataset.v===em));m.querySelectorAll('#co button').forEach(b=>b.classList.toggle('on',b.dataset.v===c));m.querySelector('#okb').style.background=c;m.querySelectorAll('#so button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tb));m.querySelector('#ln').placeholder=tb==='todo'?'ex: farmácia':'ex: séries pra maratonar'};mark();
   m.querySelector('#so').onclick=e=>{const b=e.target.closest('button');if(b){tb=b.dataset.t;mark()}};
   m.querySelector('#eo').onclick=e=>{const b=e.target.closest('button');if(b){em=em===b.dataset.v?'':b.dataset.v;mark()}};
   m.querySelector('#co').onclick=e=>{const b=e.target.closest('button');if(b){c=b.dataset.v;mark()}};
