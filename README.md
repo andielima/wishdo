@@ -56,7 +56,7 @@ Quatro temas, todos com modo **claro**, **escuro** ou **automático**:
 
 ## Como usar
 
-É uma página só (`index.html`), sem instalação e sem build.
+É uma página só (`index.html`), sem instalação e sem build. Os arquivos `manifest.webmanifest`, `sw.js`, `icon-192.png` e `icon-512.png` deixam instalar o wishdo no celular como um app e abrir mesmo sem internet.
 
 - **No computador:** baixe o `index.html` e abra no navegador.
 - **Online:** publique o repositório no **GitHub Pages** (Settings → Pages → Branch `main`, pasta `/root`) e acesse pelo link `seu-usuario.github.io/nome-do-repositorio`.
