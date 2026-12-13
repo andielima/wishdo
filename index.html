@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="wishdo">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Fredoka:wght@300;400&family=Nunito:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<script>try{var k=localStorage.getItem('wishlist-skin'),m=localStorage.getItem('wishlist-mode');if(/^(fofo|mini|graf|auto)$/.test(k))document.documentElement.dataset.skin=k;if(/^(light|dark)$/.test(m)){document.documentElement.dataset.mode=m;document.documentElement.style.setProperty('color-scheme',m,'important')}}catch(e){}</script>
+<script>try{var z=localStorage.getItem('wishlist-size');if(/^(p|m|g)$/.test(z))document.documentElement.dataset.size=z;var k=localStorage.getItem('wishlist-skin'),m=localStorage.getItem('wishlist-mode');if(/^(fofo|mini|graf|auto)$/.test(k))document.documentElement.dataset.skin=k;if(/^(light|dark)$/.test(m)){document.documentElement.dataset.mode=m;document.documentElement.style.setProperty('color-scheme',m,'important')}}catch(e){}</script>
 <style>
 :root{--fl:Pacifico,cursive;--ft:Fredoka,Nunito,sans-serif;--fb:Nunito,system-ui,sans-serif}
 :root{color-scheme:light dark;--bg:light-dark(#f5e3dc,#1e1118);--ink:light-dark(#4a2a2e,#fbe4ed);--card:light-dark(#fffaf7,#2b1822);--mut:light-dark(#a37d7c,#c79cae);--line:light-dark(#ecd2c9,#48293a);--soft:light-dark(#fbf0eb,#341e29);--c:light-dark(#e0668b,#ff4f87)}
@@ -63,6 +63,10 @@ h1,h2,h3{font-family:var(--ft);font-weight:400;line-height:1.05;margin:0}
 :root:not([data-skin=fofo]){--ovl:rgb(10 10 14/.42)}
 :root:not([data-skin=fofo]) :is(.card,.chip.on,.md,#tabs button){box-shadow:none}
 body{background:var(--bgi,var(--bg));background-attachment:fixed}
+/* tamanho da letra: no celular começa em "média" */
+:root[data-size=p] body{zoom:.82}
+:root[data-size=m] body{zoom:.9}
+@media(max-width:560px){:root:not([data-size]) body{zoom:.9}}
 :root[data-mode=light]{color-scheme:light!important}:root[data-mode=dark]{color-scheme:dark!important}
 </style>
 </head>
@@ -348,6 +352,8 @@ ul{list-style:none;margin:0;padding:0}
     <button class="dl" data-t="todo">deveres<span class="sym"> ✓</span></button>
     <h3>temas</h3>
     <div id="skins"></div>
+    <h3>tamanho da letra</h3>
+    <div class="modes" id="sizes"><button data-z="p" style="font-size:12px">pequena</button><button data-z="m" style="font-size:14px">média</button><button data-z="g" style="font-size:16px">grande</button></div>
     <h3>claro ou escuro</h3>
     <div class="modes" id="modes"><button data-m="light">claro</button><button data-m="dark">escuro</button><button data-m="auto">auto</button></div>
   </div>
@@ -478,8 +484,11 @@ function setSkin(k,save){skin=k;document.documentElement.dataset.skin=k;try{loca
  if(save&&db)db.doc(base+'/_prefs').set({skin,mode}).catch(fail)}
 function setMode(m,save){mode=m;const r=document.documentElement;if(m==='auto'){delete r.dataset.mode;r.style.removeProperty('color-scheme')}else{r.dataset.mode=m;r.style.setProperty('color-scheme',m,'important')}try{localStorage.setItem('wishlist-mode',m)}catch(e){}drawSkins();
  if(save&&db)db.doc(base+'/_prefs').set({skin,mode}).catch(fail)}
+const curSize=()=>document.documentElement.dataset.size||(matchMedia('(max-width:560px)').matches?'m':'g');
+function drawSizes(){const z=curSize();document.querySelectorAll('#sizes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===z))}
+$('#sizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.documentElement.dataset.size=b.dataset.z;try{localStorage.setItem('wishlist-size',b.dataset.z)}catch(e){}drawSizes()});
 $('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m,true)});
-function openDw(o){const d=$('#dw');d.classList.toggle('open',o);d.inert=!o;$('#menuB').setAttribute('aria-expanded',o);if(o){drawSkins();$('#dwx').focus()}else $('#menuB').focus()}
+function openDw(o){const d=$('#dw');d.classList.toggle('open',o);d.inert=!o;$('#menuB').setAttribute('aria-expanded',o);if(o){drawSkins();drawSizes();$('#dwx').focus()}else $('#menuB').focus()}
 $('#menuB').onclick=()=>openDw(true);$('#dwx').onclick=()=>openDw(false);
 $('#dw').addEventListener('click',e=>{if(e.target.id==='dw')openDw(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#dw').classList.contains('open'))openDw(false)});
