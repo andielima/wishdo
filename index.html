@@ -12,8 +12,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="wishdo">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Fredoka:wght@300;400&family=Nunito:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem('wishlist-side')==='off')document.documentElement.dataset.side='off';var z=localStorage.getItem('wishlist-size');if(/^(p|m|g)$/.test(z))document.documentElement.dataset.size=z;var k=localStorage.getItem('wishlist-skin'),m=localStorage.getItem('wishlist-mode');if(/^(fofo|mini|graf|auto)$/.test(k))document.documentElement.dataset.skin=k;if(/^(light|dark)$/.test(m)){document.documentElement.dataset.mode=m;document.documentElement.style.setProperty('color-scheme',m,'important')}}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Fredoka:wght@300;400&family=Nunito:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&family=Space+Grotesk:wght@400;500;600&family=Comfortaa:wght@400;600&family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('wishlist-side')==='off')document.documentElement.dataset.side='off';var z=localStorage.getItem('wishlist-size');if(/^(p|m|g)$/.test(z))document.documentElement.dataset.size=z;var k=localStorage.getItem('wishlist-skin'),m=localStorage.getItem('wishlist-mode');if(/^(fofo|mini|graf|auto|neb|craft)$/.test(k))document.documentElement.dataset.skin=k;if(/^(light|dark)$/.test(m)){document.documentElement.dataset.mode=m;document.documentElement.style.setProperty('color-scheme',m,'important')}}catch(e){}</script>
 <style>
 :root{--fl:Pacifico,cursive;--ft:Fredoka,Nunito,sans-serif;--fb:Nunito,system-ui,sans-serif}
 :root{color-scheme:light dark;--bg:light-dark(#f5e3dc,#1e1118);--ink:light-dark(#4a2a2e,#fbe4ed);--card:light-dark(#fffaf7,#2b1822);--mut:light-dark(#a37d7c,#c79cae);--line:light-dark(#ecd2c9,#48293a);--soft:light-dark(#fbf0eb,#341e29);--c:light-dark(#e0668b,#ff4f87)}
@@ -67,6 +67,57 @@ body{background:var(--bgi,var(--bg));background-attachment:fixed}
 :root[data-size=p] body{zoom:.82}
 :root[data-size=m] body{zoom:.9}
 @media(max-width:560px){:root:not([data-size]) body{zoom:.9}}
+/* tema nebulosa */
+:root[data-skin=neb]{--bg:light-dark(#efe8fb,#0c0820);--ink:light-dark(#2a1d4a,#f1ebff);--card:light-dark(rgb(255 255 255/.62),rgb(28 18 58/.55));--mut:light-dark(#7a6a9e,#b6a8dc);--line:light-dark(#dccff3,rgb(190 160 255/.2));--soft:light-dark(rgb(255 255 255/.55),rgb(255 255 255/.06));--c:light-dark(#8b4fe0,#d4b5ff);--ovl:rgb(12 6 30/.55);
+ --fl:Comfortaa,Fredoka,sans-serif;--ft:Comfortaa,Fredoka,sans-serif;--fb:Nunito,system-ui,sans-serif;
+ --bgi:radial-gradient(1.5px 1.5px at 12% 18%,light-dark(rgb(139 79 224/.45),#fff),transparent),radial-gradient(1px 1px at 28% 62%,light-dark(rgb(139 79 224/.35),#fff),transparent),radial-gradient(1.5px 1.5px at 47% 12%,light-dark(rgb(236 72 153/.35),#ffe9ff),transparent),radial-gradient(1px 1px at 66% 44%,light-dark(rgb(139 79 224/.35),#fff),transparent),radial-gradient(2px 2px at 82% 16%,light-dark(rgb(139 79 224/.4),#fff),transparent),radial-gradient(1px 1px at 91% 70%,light-dark(rgb(96 165 250/.4),#dbeafe),transparent),radial-gradient(1.5px 1.5px at 38% 86%,light-dark(rgb(139 79 224/.35),#fff),transparent),radial-gradient(1px 1px at 74% 92%,light-dark(rgb(236 72 153/.35),#fff),transparent),radial-gradient(1px 1px at 6% 78%,light-dark(rgb(139 79 224/.35),#fff),transparent),radial-gradient(ellipse 60% 45% at 15% 12%,light-dark(rgb(196 140 255/.45),rgb(147 51 234/.45)),transparent 70%),radial-gradient(ellipse 50% 40% at 88% 28%,light-dark(rgb(249 168 212/.45),rgb(219 39 119/.32)),transparent 70%),radial-gradient(ellipse 70% 50% at 55% 95%,light-dark(rgb(165 180 252/.5),rgb(59 130 246/.28)),transparent 70%),radial-gradient(ellipse 40% 35% at 50% 50%,light-dark(rgb(233 213 255/.5),rgb(126 34 206/.22)),transparent 70%),var(--bg)}
+:root[data-skin=neb] :is(.logo,.dwh b){background:linear-gradient(90deg,light-dark(#c026d3,#f0abfc),light-dark(#7c3aed,#c4b5fd) 50%,light-dark(#2563eb,#93c5fd));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600;letter-spacing:-.02em}
+:root[data-skin=neb] :is(.card,.md){border:1px solid var(--line);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 0 50px light-dark(rgb(168 85 247/.14),rgb(168 85 247/.22))}
+:root[data-skin=neb] .dwp{background:light-dark(#f6f1ff,#150d30)}
+:root[data-skin=neb] .lc{background:light-dark(rgb(255 255 255/.5),rgb(255 255 255/.04));border-color:var(--line);box-shadow:inset 0 0 26px color-mix(in srgb,var(--lc) 14%,transparent)}
+:root[data-skin=neb] .lc:hover{box-shadow:0 0 22px color-mix(in srgb,var(--lc) 40%,transparent),inset 0 0 26px color-mix(in srgb,var(--lc) 18%,transparent)}
+:root[data-skin=neb] .fab{background:linear-gradient(135deg,#a855f7,#ec4899)!important;box-shadow:0 0 26px rgb(168 85 247/.55)}
+:root[data-skin=neb] .prog i,:root[data-skin=neb] .lc .bar i{background:linear-gradient(90deg,var(--lc,var(--c)),#a5b4fc)}
+:root[data-skin=neb] #tabs button[aria-selected=true]{text-shadow:0 0 14px light-dark(rgb(139 79 224/.35),rgb(216 180 254/.8))}
+:root[data-skin=neb] .spark{display:block;color:light-dark(#a855f7,#f5e8ff);opacity:.7}
+:root[data-skin=neb] .spark svg:nth-child(3){display:none}
+:root[data-skin=neb] h2,:root[data-skin=neb] .lc b{font-weight:600;letter-spacing:-.01em}
+/* tema caderno craft */
+:root[data-skin=craft]{--bg:light-dark(#e6d6ba,#1f1a14);--ink:light-dark(#3b2c1e,#efe5d2);--card:light-dark(#fffcf3,#2b251d);--mut:light-dark(#8a7458,#b3a184);--line:light-dark(#e3d4b8,#433a2d);--soft:light-dark(#f8f1e2,#332c22);--c:light-dark(#c0563f,#ee9a7c);--rule:light-dark(rgb(112 160 210/.38),rgb(150 190 230/.16));--hole:var(--bg);--ovl:rgb(40 28 14/.45);
+ --fl:Caveat,'Patrick Hand',cursive;--ft:Caveat,'Patrick Hand',cursive;--fb:'Patrick Hand',Nunito,system-ui,sans-serif;
+ --bgi:radial-gradient(light-dark(rgb(120 85 40/.13),rgb(255 255 255/.05)) 1px,transparent 1.4px) 0 0/16px 16px,var(--bg)}
+:root[data-skin=craft] body{font-size:17px}
+:root[data-skin=craft] .logo{font-weight:700;font-size:clamp(50px,9vw,72px)}
+:root[data-skin=craft] .dwh b{font-weight:700;font-size:36px}
+:root[data-skin=craft] .sub{font-size:clamp(22px,3.6vw,28px)}
+:root[data-skin=craft] :is(.card,.md){border-radius:6px;box-shadow:0 1px 0 rgb(0 0 0/.06),0 10px 24px light-dark(rgb(90 60 20/.15),rgb(0 0 0/.35))}
+:root[data-skin=craft] #home{background:light-dark(#f3e7cf,#29231b);outline:2px dashed light-dark(rgb(150 110 60/.4),rgb(220 190 140/.2));outline-offset:-10px}
+:root[data-skin=craft] .dwp{background:light-dark(#fffcf3,#2b251d)}
+:root[data-skin=craft] :is(.chip,input[type=text],.add,.ghost,.back,.quick button,.opts button,.ib,.srch,.pop,.ic,#menuB){border-radius:6px}
+:root[data-skin=craft] .ck{border-radius:5px}
+:root[data-skin=craft] h2,:root[data-skin=craft] .lc b{font-weight:700}
+:root[data-skin=craft] #ttl{font-size:clamp(38px,6vw,54px)}
+:root[data-skin=craft] .lc b{font-size:26px;line-height:1}
+:root[data-skin=craft] #tabs button,:root[data-skin=craft] .dl{font-size:clamp(26px,4vw,30px);font-weight:700}
+:root[data-skin=craft] .donehd{font-size:26px;font-weight:700}
+/* cada lista é um bloquinho: capa colorida em cima, furinhos e linhas */
+:root[data-skin=craft] .lc{position:relative;border:0;border-top:16px solid var(--lc);border-radius:4px 4px 6px 6px;padding:14px 16px 16px 26px;background:linear-gradient(90deg,transparent 15px,light-dark(rgb(225 90 90/.4),rgb(240 120 120/.3)) 15px 17px,transparent 17px),repeating-linear-gradient(var(--card) 0 25px,var(--rule) 25px 26px);background-color:var(--card);box-shadow:0 1px 0 rgb(0 0 0/.06),0 6px 14px light-dark(rgb(90 60 20/.16),rgb(0 0 0/.4));transform:rotate(-.6deg);transition:transform .2s}
+:root[data-skin=craft] .lc:nth-child(even){transform:rotate(.7deg)}
+:root[data-skin=craft] .lc:nth-child(3n){transform:rotate(-.2deg)}
+:root[data-skin=craft] .lc:hover{transform:rotate(0) translateY(-3px)}
+:root[data-skin=craft] .lc::before{content:"";position:absolute;left:10px;right:10px;top:-12px;height:8px;background:radial-gradient(circle,var(--hole) 3px,transparent 3.6px) 0 0/16px 8px repeat-x}
+:root[data-skin=craft] .lc.add2{border:2px dashed light-dark(rgb(150 110 60/.45),rgb(220 190 140/.3));background:transparent;transform:none;box-shadow:none;font-family:var(--ft);font-size:26px;font-weight:700}
+:root[data-skin=craft] .lc.add2::before{display:none}
+:root[data-skin=craft] .lc .bar{background:light-dark(#efe4cd,#3a3226)}
+/* dentro da lista: folha de caderno com margem vermelha e fita */
+:root[data-skin=craft] #card{--pl:clamp(44px,8vw,68px);padding-left:var(--pl);border-radius:4px}
+:root[data-skin=craft] #card::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--pl) - 14px);width:2px;background:light-dark(rgb(225 90 90/.45),rgb(240 120 120/.3))}
+:root[data-skin=craft] #card::after{content:"";position:absolute;top:-13px;left:calc(50% - 60px);width:120px;height:28px;background:color-mix(in srgb,var(--lc) 45%,transparent);transform:rotate(-2.5deg);box-shadow:0 1px 2px rgb(0 0 0/.08)}
+:root[data-skin=craft] .it{border-bottom:1px solid var(--rule);min-height:52px}
+:root[data-skin=craft] .it:last-child{border-bottom:1px solid var(--rule)}
+:root[data-skin=craft] .tx b{font-size:19px}
+:root[data-skin=craft] input[type=text]{background:transparent;border-width:0 0 2px;border-radius:0;border-color:var(--rule)}
+:root[data-skin=craft] .prog{border-radius:3px}
 :root[data-mode=light]{color-scheme:light!important}:root[data-mode=dark]{color-scheme:dark!important}
 </style>
 </head>
@@ -484,6 +535,8 @@ const SKINS=[
  {id:'fofo',n:'cute',d:'rosinha nude, letra cursiva e coraçõezinhos',bg:'#f5e3dc',cd:'#fffaf7',ac:'#e0668b'},
  {id:'mini',n:'minimalista',d:'degradê suave, letras finas e elegantes',bg:'linear-gradient(135deg,#fbe9f1,#ece8ff,#e2f3f4)',cd:'rgb(255 255 255/.8)',ac:'#1d1b22'},
  {id:'graf',n:'grafite',d:'sóbrio, reto e com detalhes em azul',bg:'#1b1f24',cd:'#2c333b',ac:'#5aa9ff'},
+ {id:'neb',n:'nebulosa',d:'roxo, lilás e céu estrelado',bg:'radial-gradient(circle at 25% 25%,#c084fc,#6d28d9 45%,#1e1038 80%)',cd:'rgb(255 255 255/.22)',ac:'#f0abfc'},
+ {id:'craft',n:'caderno craft',d:'papel kraft, letra de mão e bloquinhos com linhas',bg:'#e6d6ba',cd:'repeating-linear-gradient(#fffcf3 0 4px,#9cc0e4 4px 5px)',ac:'#c0563f'},
  {id:'auto',n:'padrão do sistema',d:'letra e cores do sistema',bg:'#f2f2f7',cd:'#fff',ac:'#007aff'}
 ];
 let skin=document.documentElement.dataset.skin||'fofo';let mode=document.documentElement.dataset.mode||'auto';function drawSkins(){$('#skins').innerHTML=SKINS.map(s=>`<button class="sk${s.id===skin?' on':''}" data-k="${s.id}" aria-pressed="${s.id===skin}"><span class="sw3" style="background:${s.bg}"><i style="background:${s.cd}"></i><em style="background:${s.ac}"></em></span><span><b>${s.n}</b><small>${s.d}</small></span></button>`).join('');
