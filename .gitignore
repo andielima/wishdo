@@ -1,0 +1,16 @@
+# Dependencias do npm (milhares de arquivos, reinstalaveis)
+node_modules/
+
+# Chaves de assinatura do app - NUNCA subir!
+*.keystore
+*.jks
+keystore.properties
+
+# Senhas e chaves de API
+.env
+.env.*
+
+# Arquivos de sistema
+Thumbs.db
+desktop.ini
+.DS_Store
