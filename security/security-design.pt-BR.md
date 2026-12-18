@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | **Autora** | Andie Lima |
-| **Versão** | 0.3 (rascunho) |
-| **Última atualização** | 17/12/2026 |
+| **Versão** | 0.4 (rascunho) |
+| **Última atualização** | 18/12/2026 |
 | **Escopo** | Contas, sincronização e listas compartilhadas (versão 1) |
 
 ## Sumário
@@ -112,6 +112,7 @@ O modelo segue o **princípio do menor privilégio**: cada participante recebe s
 | DEC-03 | Somente a dona convida participantes. | A dona mantém controle sobre quem tem acesso. |
 | DEC-04 | Convites são feitos por link, sem busca por e-mail. | Impede a enumeração de usuários (descobrir quem tem conta a partir de um e-mail). |
 | DEC-05 | Toda autorização é verificada no servidor (Row Level Security). | O app pode ser modificado pelo atacante. Mitiga A01: Broken Access Control (OWASP Top 10). |
+| DEC-12 | Sucessão de dona: quando a dona sai da lista ou exclui a conta, a posse passa para a editora mais antiga; sem editoras, para quem "pode marcar" mais antigo. Se restarem apenas visitantes (ou ninguém), a lista é excluída. A dona também pode transferir a posse manualmente, por uma opção discreta no menu da lista. | Evita que listas compartilhadas sejam apagadas com a conta de uma pessoa. Visitantes nunca herdam a posse, pois isso daria controle total a quem não tinha permissão de alterar nada (elevação de privilégio). |
 
 ---
 
@@ -182,6 +183,9 @@ Cada ✗ da matriz de permissões e cada decisão sobre convites gera um caso de
 | INV-03 | Qualquer usuária | Usar um convite revogado | Negado |
 | INV-04 | Convidada | Alterar o papel na requisição de aceite | Papel do convite mantido |
 | INV-05 | Qualquer usuária | Testar muitos tokens em sequência | Bloqueado pelo limite de taxa |
+| OWN-01 | Dona | Sair de uma lista que tem editora | Editora mais antiga vira dona |
+| OWN-02 | Dona | Sair de uma lista que só tem visitantes | Lista excluída; nenhum visitante vira dono |
+| OWN-03 | Qualquer participante | Alterar o próprio papel para `owner` | Negado |
 | XSS-01 | Editora | Salvar `<img src=x onerror=alert(1)>` como item | Exibido como texto, sem executar |
 
 ---

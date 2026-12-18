@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | **Author** | Andie Lima |
-| **Version** | 0.3 (draft) |
-| **Last updated** | 2026-12-17 |
+| **Version** | 0.4 (draft) |
+| **Last updated** | 2026-12-18 |
 | **Scope** | Accounts, sync and shared lists (version 1) |
 
 ## Contents
@@ -112,6 +112,7 @@ The model follows the **principle of least privilege**: each member receives onl
 | DEC-03 | Only the owner invites members. | The owner keeps control over who has access. |
 | DEC-04 | Invites are sent by link, with no email lookup. | Prevents user enumeration (finding out who has an account from an email). |
 | DEC-05 | All authorization is enforced on the server (Row Level Security). | The app can be modified by an attacker. Mitigates A01: Broken Access Control (OWASP Top 10). |
+| DEC-12 | Ownership succession: when the owner leaves a list or deletes their account, ownership passes to the longest-standing editor; with no editors, to the longest-standing "can check" member. If only viewers (or nobody) remain, the list is deleted. The owner can also transfer ownership manually through a discreet option in the list menu. | Prevents shared lists from being deleted along with one person's account. Viewers never inherit ownership, since that would give full control to someone who could not change anything (privilege escalation). |
 
 ---
 
@@ -182,6 +183,9 @@ Every ✗ in the permission matrix and every invite decision becomes a test case
 | INV-03 | Any user | Use a revoked invite | Denied |
 | INV-04 | Invitee | Change the role in the accept request | Invite role kept |
 | INV-05 | Any user | Try many tokens in a row | Blocked by rate limit |
+| OWN-01 | Owner | Leave a list that has an editor | Longest-standing editor becomes owner |
+| OWN-02 | Owner | Leave a list that only has viewers | List deleted; no viewer becomes owner |
+| OWN-03 | Any member | Change own role to `owner` | Denied |
 | XSS-01 | Editor | Save `<img src=x onerror=alert(1)>` as an item | Shown as text, not executed |
 
 ---
